@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhật ký tâm hồn - Góc nhỏ lắng nghe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ tiếng Việt đẹp mắt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2canvas để xuất trang thư thành ảnh kỷ niệm -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: {
+                            light: '#fdf8f0',
+                            warm: '#f7efe2',
+                            aged: '#efe3cf',
+                            border: '#dfd0b8',
+                        },
+                        ink: {
+                            dark: '#4a3525',
+                            brown: '#5c4033',
+                            muted: '#856a58',
+                        },
+                        accent: {
+                            sage: '#6b8e78',
+                            sageHover: '#587864',
+                            terracotta: '#c87d55',
+                            terracottaHover: '#b36942',
+                            gold: '#d4a373',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Dancing Script"', 'cursive'],
+                        hand: ['"Patrick Hand"', 'cursive'],
+                        serif: ['"Lora"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f3eadc;
+            background-image:
+                radial-gradient(#dfd0b8 0.75px, transparent 0.75px),
+                radial-gradient(#dfd0b8 0.75px, #f3eadc 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: #4a3525;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Hiệu ứng giấy viết thư kẻ ngang */
+        .lined-paper {
+            background-color: #fdf8f0;
+            background-image: linear-gradient(to bottom, transparent 31px, #e3d6c3 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            position: relative;
+            box-shadow:
+                0 1px 1px rgba(92, 64, 51, 0.08),
+                0 8px 20px rgba(92, 64, 51, 0.12),
+                inset 0 0 40px rgba(239, 227, 207, 0.45);
+        }
+
+        /* Đường lề đỏ cổ điển bên trái trang thư */
+        .letter-sheet {
+            background-color: #fdf9f2;
+            background-image:
+                linear-gradient(90deg, transparent 48px, rgba(205, 92, 92, 0.28) 48px, rgba(205, 92, 92, 0.28) 50px, transparent 50px),
+                linear-gradient(to bottom, transparent 31px, #e6dac8 32px);
+            background-size: 100% 100%, 100% 32px;
+            line-height: 32px;
+            box-shadow:
+                0 10px 25px -5px rgba(74, 53, 37, 0.15),
+                0 4px 10px -2px rgba(74, 53, 37, 0.08),
+                inset 0 0 50px rgba(235, 220, 198, 0.4);
+        }
+
+        @media (max-width: 640px) {
+            .letter-sheet {
+                background-image:
+                    linear-gradient(90deg, transparent 24px, rgba(205, 92, 92, 0.25) 24px, rgba(205, 92, 92, 0.25) 26px, transparent 26px),
+                    linear-gradient(to bottom, transparent 31px, #e6dac8 32px);
+            }
+        }
+
+        /* Textarea trong suốt khớp với dòng kẻ */
+        .paper-textarea {
+            background: transparent;
+            line-height: 32px;
+            resize: none;
+            outline: none;
+        }
+
+        /* Con tem bưu chính trang trí */
+        .vintage-stamp {
+            background: #f7efe2;
+            border: 2px dashed #c87d55;
+            box-shadow: 0 2px 6px rgba(92, 64, 51, 0.12);
+            transform: rotate(3deg);
+            transition: transform 0.3s ease;
+        }
+        .vintage-stamp:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3eadc;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbb89d;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b09a7c;
+        }
+
+        /* Hiệu ứng chuyển động nhẹ */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInPaper {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-paper {
+            animation: fadeInPaper 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Chế độ in ấn đẹp mắt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #letter-printable-area, #letter-printable-area * {
+                visibility: visible;
+            }
+            #letter-printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent-gold/30 selection:text-ink-dark">
+
+    <!-- Thông báo nổi (Toast Notification) thay thế cho alert() -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Header ấm áp cổ điển với 2 trang điều hướng rõ rệt -->
+    <header class="w-full border-b border-paper-border/80 bg-paper-light/95 backdrop-blur-sm sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Thương hiệu -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateToPage('diary')">
+                <div class="w-11 h-11 rounded-2xl bg-accent-terracotta/15 border border-accent-terracotta/30 flex items-center justify-center text-accent-terracotta shadow-inner">
+                    <i class="fa-solid fa-feather-pointed text-xl animate-float"></i>
+                </div>
+                <div>
+                    <h1 class="font-script text-3xl sm:text-4xl font-bold text-ink-brown tracking-wide leading-none">
+                        Nhật ký tâm hồn
+                    </h1>
+                    <p class="text-xs sm:text-sm text-ink-muted font-medium mt-0.5">
+                        Nơi cất giữ những điều thầm kín &amp; nhận lời hồi đáp dịu dàng
+                    </p>
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng 2 trang -->
+            <nav class="flex flex-wrap items-center gap-2" aria-label="Điều hướng chính">
+                <button id="nav-btn-diary" onclick="navigateToPage('diary')"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-accent-terracotta text-white border border-accent-terracotta active:scale-95">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span>Nhật ký tâm hồn</span>
+                </button>
+
+                <button id="nav-btn-admin" onclick="navigateToPage('admin')"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border active:scale-95">
+                    <i class="fa-solid fa-user-shield text-accent-terracotta"></i>
+                    <span>Góc quản trị</span>
+                </button>
+
+                <button id="btn-new-entry" onclick="resetEditor()"
+                    class="px-3.5 py-2 rounded-xl bg-accent-sage hover:bg-accent-sageHover text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-sm active:scale-95"
+                    title="Mở trang giấy viết nhật ký mới">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Trang mới</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TRANG 1: NHẬT KÝ TÂM HỒN                                             -->
+    <!-- ===================================================================== -->
+    <main id="page-diary" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Lời chào đầu trang & Trạng thái định vị -->
+        <div class="mb-6 bg-paper-light/85 border border-paper-border rounded-2xl p-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🌿</span>
+                <p class="text-sm sm:text-base text-ink-brown leading-relaxed">
+                    Chào bạn nhỏ! Hôm nay ở trường hay ở nhà có chuyện gì làm em vui, buồn hay băn khoăn không? Hãy cứ viết ra đây nhé, luôn có một người bạn sẵn sàng lắng nghe em.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="detectLocation(true)" id="btn-refresh-location"
+                    class="text-xs font-semibold text-accent-sage hover:text-accent-sageHover bg-paper-warm hover:bg-paper-aged px-3 py-1.5 rounded-xl border border-paper-border transition flex items-center gap-1.5"
+                    title="Cập nhật vị trí hiện tại">
+                    <i class="fa-solid fa-location-dot text-accent-terracotta"></i>
+                    <span id="header-location-label">Đang xác định vị trí...</span>
+                </button>
+                <span id="current-date-display" class="text-xs font-semibold text-ink-muted bg-paper-warm px-3 py-1.5 rounded-xl border border-paper-border"></span>
+            </div>
+        </div>
+
+        <!-- Bố cục 2 cột trực quan trên Desktop, xếp dọc mượt mà trên Mobile -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- CỘT 1: KHU VỰC VIẾT TÂM SỰ (5/12 cột) -->
+            <section class="lg:col-span-5 bg-paper-light rounded-3xl border border-paper-border p-5 sm:p-6 shadow-md relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-paper-border pb-3.5 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-accent-terracotta/70"></span>
+                        <span class="w-3 h-3 rounded-full bg-accent-gold/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-accent-sage/70"></span>
+                        <h2 class="font-serif font-semibold text-lg text-ink-brown ml-1.5">Góc tâm sự của em</h2>
+                    </div>
+                    <button type="button" onclick="resetEditor()" class="text-xs text-ink-muted hover:text-accent-terracotta font-semibold flex items-center gap-1 transition" title="Mở trang mới">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <span>Trang mới</span>
+                    </button>
+                </div>
+
+                <!-- Nhập tên / bút danh + Chế độ ẩn danh -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="student-name" class="text-xs font-bold uppercase tracking-wider text-ink-muted">
+                            Bút danh của em
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-sage cursor-pointer select-none">
+                            <input type="checkbox" id="anonymous-mode" checked onchange="handleAnonymousToggle()" class="rounded text-accent-sage focus:ring-accent-sage">
+                            <span>Viết ẩn danh</span>
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-ink-muted">
+                            <i class="fa-solid fa-signature text-sm"></i>
+                        </span>
+                        <input type="text" id="student-name" placeholder="Một người bạn ẩn danh" maxlength="40" disabled
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-aged/60 border border-paper-border text-ink-dark placeholder-ink-muted/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent-terracotta/40 focus:border-accent-terracotta transition disabled:opacity-75">
+                    </div>
+                </div>
+
+                <!-- Chọn tâm trạng hiện tại -->
+                <div class="mb-4">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
+                        Hôm nay lòng em thế nào?
+                    </label>
+                    <div id="mood-selector" class="flex flex-wrap gap-2">
+                        <button type="button" data-mood="Muốn được lắng nghe" data-emoji="💌" class="mood-btn active px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-accent-terracotta text-white border-accent-terracotta shadow-sm">
+                            <span>💌</span> Muốn được lắng nghe
+                        </button>
+                        <button type="button" data-mood="Áp lực học tập" data-emoji="📚" class="mood-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-paper-warm hover:bg-paper-aged text-ink-brown border-paper-border">
+                            <span>📚</span> Áp lực học tập
+                        </button>
+                        <button type="button" data-mood="Buồn bã" data-emoji="🌧️" class="mood-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-paper-warm hover:bg-paper-aged text-ink-brown border-paper-border">
+                            <span>🌧️</span> Buồn bã
+                        </button>
+                        <button type="button" data-mood="Lo lắng" data-emoji="🍂" class="mood-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-paper-warm hover:bg-paper-aged text-ink-brown border-paper-border">
+                            <span>🍂</span> Lo lắng
+                        </button>
+                        <button type="button" data-mood="Chuyện bạn bè" data-emoji="🤝" class="mood-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-paper-warm hover:bg-paper-aged text-ink-brown border-paper-border">
+                            <span>🤝</span> Chuyện bạn bè
+                        </button>
+                        <button type="button" data-mood="Vui vẻ" data-emoji="☀️" class="mood-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-paper-warm hover:bg-paper-aged text-ink-brown border-paper-border">
+                            <span>☀️</span> Vui vẻ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung soạn thảo mô phỏng trang giấy kẻ ngang -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="confession-input" class="text-xs font-bold uppercase tracking-wider text-ink-muted">
+                            Những dòng tâm sự
+                        </label>
+                        <button type="button" onclick="fillPromptSuggestion()" class="text-xs text-accent-sage hover:text-accent-sageHover font-semibold underline decoration-dotted transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Gợi ý mở lời
+                        </button>
+                    </div>
+                    <div class="lined-paper rounded-2xl border border-paper-border p-4 pt-3">
+                        <textarea id="confession-input" rows="8" placeholder="Thân gửi Nhật ký tâm hồn,&#10;Hôm nay mình muốn kể một chuyện..."
+                            class="paper-textarea w-full font-hand text-xl text-ink-dark placeholder-ink-muted/50"></textarea>
+                    </div>
+                    <div class="flex justify-between items-center mt-1.5 text-xs text-ink-muted">
+                        <span>Mọi tâm sự của em đều được lắng nghe &amp; ghi nhận.</span>
+                        <span id="char-counter">0 ký tự</span>
+                    </div>
+                </div>
+
+                <!-- Nút gửi lời tâm sự -->
+                <button id="btn-send-confession" onclick="handleSendConfession()"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-accent-terracotta hover:bg-accent-terracottaHover text-white font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span id="btn-send-text">Gửi lời tâm sự</span>
+                </button>
+            </section>
+
+            <!-- CỘT 2: TRANG GIẤY THƯ HỒI ĐÁP (7/12 cột) -->
+            <section class="lg:col-span-7 flex flex-col">
+
+                <div id="letter-printable-area" class="letter-sheet rounded-3xl border border-paper-border p-6 pl-10 sm:p-9 sm:pl-16 relative min-h-[540px] flex flex-col justify-between transition-all">
+
+                    <!-- Phần đầu lá thư: Ngày tháng, Vị trí gửi & Con tem bưu chính -->
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span id="letter-mood-tag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-sage/15 text-accent-sage border border-accent-sage/30">
+                                        <span>💌</span> <span>Góc lắng nghe</span>
+                                    </span>
+                                    <span id="letter-location-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-paper-warm text-ink-brown border border-paper-border">
+                                        <i class="fa-solid fa-location-dot text-accent-terracotta"></i>
+                                        <span id="letter-location-text">Đang định vị...</span>
+                                    </span>
+                                </div>
+                                <p id="letter-date" class="font-serif italic text-sm text-ink-muted">
+                                    Ngày viết thư...
+                                </p>
+                            </div>
+
+                            <!-- Con tem bưu chính vintage -->
+                            <div class="vintage-stamp px-3 py-2 rounded-lg text-center select-none shrink-0">
+                                <div class="text-accent-terracotta text-lg leading-none mb-0.5">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <div class="text-[10px] font-bold uppercase tracking-widest text-ink-brown">Bưu điện</div>
+                                <div class="font-script text-sm font-bold text-accent-sage">Tâm Hồn</div>
+                            </div>
+                        </div>
+
+                        <!-- Lời chào đầu thư -->
+                        <h3 id="letter-greeting" class="font-script text-2xl sm:text-3xl font-bold text-ink-brown mb-4 leading-relaxed">
+                            Gửi người bạn nhỏ thân mến,
+                        </h3>
+
+                        <!-- Trạng thái chờ / Trống ban đầu -->
+                        <div id="letter-empty-state" class="py-8 text-ink-muted font-serif italic space-y-3">
+                            <p class="text-base sm:text-lg leading-8">
+                                Trang giấy trắng này đang đợi những dòng chia sẻ từ em...
+                            </p>
+                            <p class="text-sm sm:text-base leading-8 text-ink-muted/85">
+                                Dù là một điểm số chưa như ý, một nỗi buồn vu vơ giờ ra chơi, hay đơn giản là một niềm vui nhỏ bé muốn khoe với ai đó — hãy viết ở khung bên cạnh và nhấn <strong>"Gửi lời tâm sự"</strong> nhé.
+                            </p>
+                        </div>
+
+                        <!-- Trạng thái AI đang nắn nót viết thư -->
+                        <div id="letter-loading-state" class="hidden py-10 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 rounded-full bg-accent-gold/20 flex items-center justify-center text-accent-terracotta mb-3 animate-pulse">
+                                <i class="fa-solid fa-feather-pointed text-2xl animate-bounce"></i>
+                            </div>
+                            <p class="font-serif italic text-lg text-ink-brown font-medium">
+                                Người bạn đồng hành đang nắn nót viết thư hồi đáp cho em...
+                            </p>
+                            <p class="text-xs text-ink-muted mt-1">
+                                Xin chờ một chút xíu nhé, từng dòng chữ ấm áp đang được gửi tới.
+                            </p>
+                        </div>
+
+                        <!-- Trích đoạn tâm sự đã gửi -->
+                        <div id="student-quote-box" class="hidden mb-5 p-3.5 rounded-2xl bg-paper-warm/85 border border-paper-border/80">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-ink-muted mb-1">
+                                <span class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-quote-left text-accent-terracotta"></i>
+                                    <span>Điều em đã chia sẻ:</span>
+                                </span>
+                                <span id="letter-coords-text" class="font-mono text-[11px] normal-case font-normal text-ink-muted"></span>
+                            </div>
+                            <p id="student-quote-text" class="font-hand text-lg text-ink-brown/90 whitespace-pre-line leading-relaxed"></p>
+                        </div>
+
+                        <!-- Nội dung thư hồi đáp -->
+                        <div id="letter-body" class="hidden font-serif text-base sm:text-[17px] text-ink-dark leading-[32px] whitespace-pre-line tracking-normal"></div>
+                    </div>
+
+                    <!-- Chữ ký cuối thư -->
+                    <div id="letter-footer" class="hidden mt-8 pt-4 flex flex-col items-end text-right">
+                        <p class="font-serif italic text-sm text-ink-muted">Luôn bên cạnh và tin tưởng ở em,</p>
+                        <p class="font-script text-2xl sm:text-3xl font-bold text-accent-terracotta mt-1">
+                            Người bạn lắng nghe của em
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thanh công cụ dưới lá thư: Lưu bút vào sổ & Xuất/In thư -->
+                <!-- Thanh công cụ dưới lá thư: Xuất ảnh PNG, Tải file chữ & In thư -->
+                <div id="letter-actions-bar" class="hidden mt-4 bg-paper-light border border-paper-border rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-sm fade-in-paper">
+                    <span class="text-xs font-semibold text-accent-sage flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Đã lưu lưu bút &amp; vị trí gửi vào Góc quản trị</span>
+                    </span>
+
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button onclick="downloadLetterAsImage()" class="px-3.5 py-2.5 rounded-xl bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Tải trang thư thành hình ảnh kỷ niệm">
+                            <i class="fa-solid fa-image text-accent-terracotta"></i>
+                            <span>Lưu ảnh thư</span>
+                        </button>
+                        <button onclick="downloadLetterAsText()" class="px-3.5 py-2.5 rounded-xl bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Tải file văn bản (.txt)">
+                            <i class="fa-solid fa-file-lines text-accent-sage"></i>
+                            <span>Tải file chữ</span>
+                        </button>
+                        <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="In trang lưu bút">
+                            <i class="fa-solid fa-print text-ink-muted"></i>
+                            <span class="hidden sm:inline">In thư</span>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TRANG 2: GÓC QUẢN TRỊ (ĐĂNG NHẬP BẢO MẬT, ĐỊNH VỊ & CẢNH BÁO)        -->
+    <!-- ===================================================================== -->
+    <section id="page-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Màn hình đăng nhập Góc quản trị -->
+        <div id="admin-login-screen" class="max-w-md mx-auto my-8 bg-paper-light border border-paper-border rounded-3xl p-6 sm:p-8 shadow-lg fade-in-paper">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-accent-terracotta/15 border border-accent-terracotta/30 text-accent-terracotta flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2 class="font-serif font-bold text-2xl text-ink-brown">Góc quản trị</h2>
+                <p class="text-xs sm:text-sm text-ink-muted mt-1">
+                    Đăng nhập để xem toàn bộ sổ lưu bút, vị trí gửi và phân tích cảnh báo
+                </p>
+            </div>
+
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-username" class="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1.5">
+                        Tài khoản quản trị
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-ink-muted">
+                            <i class="fa-solid fa-user text-sm"></i>
+                        </span>
+                        <input type="text" id="admin-username" required autocomplete="username" placeholder="Nhập tài khoản"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-warm border border-paper-border text-ink-dark text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent-terracotta/40 focus:border-accent-terracotta">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1.5">
+                        Mật khẩu
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-ink-muted">
+                            <i class="fa-solid fa-key text-sm"></i>
+                        </span>
+                        <input type="password" id="admin-password" required autocomplete="current-password" placeholder="Nhập mật khẩu"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-warm border border-paper-border text-ink-dark text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent-terracotta/40 focus:border-accent-terracotta">
+                    </div>
+                </div>
+
+                <p id="admin-login-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Tài khoản hoặc mật khẩu không đúng.
+                </p>
+
+                <button type="submit"
+                    class="w-full py-3 px-5 rounded-2xl bg-accent-terracotta hover:bg-accent-terracottaHover text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Vào Góc quản trị</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Bảng điều khiển sau khi đăng nhập thành công -->
+        <div id="admin-dashboard-screen" class="hidden space-y-6 fade-in-paper">
+
+            <!-- Thanh công cụ trên cùng của Góc quản trị -->
+            <div class="bg-paper-light border border-paper-border rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-sage/15 text-accent-sage text-xs font-bold mb-1.5">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Đã xác thực: admin</span>
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl text-ink-brown">
+                        Kho Sổ Lưu Bút, Định Vị &amp; Cảnh Báo Tâm Lý
+                    </h2>
+                    <p class="text-xs sm:text-sm text-ink-muted mt-0.5">
+                        Tự động lưu mọi lưu bút đã gửi đi, theo dõi vị trí gửi và phân tích mức độ cảnh báo kịp thời.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Nút lệnh chính: Phân tích & Đưa ra cảnh báo -->
+                    <button type="button" id="btn-analyze-alerts" onclick="runAlertAnalysis()"
+                        class="px-4 py-2.5 rounded-xl bg-accent-terracotta hover:bg-accent-terracottaHover text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Phân tích &amp; Đưa ra cảnh báo</span>
+                    </button>
+
+                    <button type="button" onclick="toggleChangePasswordBox()"
+                        class="px-3.5 py-2.5 rounded-xl bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-accent-sage"></i>
+                        <span>Đổi mật khẩu</span>
+                    </button>
+
+                    <button type="button" onclick="handleAdminLogout()"
+                        class="px-3.5 py-2.5 rounded-xl bg-paper-warm hover:bg-red-50 text-ink-brown hover:text-red-700 border border-paper-border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Đăng xuất</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hộp đổi mật khẩu (ẩn mặc định) -->
+            <div id="change-password-box" class="hidden bg-paper-warm border border-paper-border rounded-2xl p-5 shadow-sm">
+                <h3 class="font-serif font-bold text-base text-ink-brown mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-key text-accent-terracotta"></i>
+                    <span>Đổi mật khẩu quản trị viên</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="password" id="old-admin-pass" placeholder="Mật khẩu hiện tại"
+                        class="px-3.5 py-2 rounded-xl bg-paper-light border border-paper-border text-sm text-ink-dark focus:outline-none">
+                    <input type="password" id="new-admin-pass" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)"
+                        class="px-3.5 py-2 rounded-xl bg-paper-light border border-paper-border text-sm text-ink-dark focus:outline-none">
+                    <input type="password" id="confirm-admin-pass" placeholder="Nhập lại mật khẩu mới"
+                        class="px-3.5 py-2 rounded-xl bg-paper-light border border-paper-border text-sm text-ink-dark focus:outline-none">
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2 mt-3">
+                    <button type="button" onclick="resetAdminPasswordToDefault()"
+                        class="px-3.5 py-2 rounded-xl bg-paper-light hover:bg-paper-aged text-ink-muted border border-paper-border text-xs font-semibold transition">
+                        Khôi phục mặc định
+                    </button>
+                    <button type="button" onclick="saveNewAdminPassword()"
+                        class="px-4 py-2 rounded-xl bg-accent-sage hover:bg-accent-sageHover text-white text-xs font-bold transition">
+                        Lưu mật khẩu mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Thẻ thống kê tổng quan -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-paper-light border border-paper-border rounded-2xl p-4 sm:p-5 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase text-ink-muted">
+                        <span>Tổng lưu bút đã gửi</span>
+                        <i class="fa-solid fa-envelope-open-text text-accent-terracotta text-base"></i>
+                    </div>
+                    <p id="admin-stat-total" class="font-serif font-bold text-3xl text-ink-brown mt-2">0</p>
+                    <p class="text-xs text-ink-muted mt-1">Ghi nhận tự động từ mọi lượt gửi</p>
+                </div>
+
+                <div class="bg-paper-light border border-red-200 bg-red-50/40 rounded-2xl p-4 sm:p-5 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase text-red-700">
+                        <span>Cảnh báo cao</span>
+                        <i class="fa-solid fa-triangle-exclamation text-red-600 text-base"></i>
+                    </div>
+                    <p id="admin-stat-high" class="font-serif font-bold text-3xl text-red-700 mt-2">0</p>
+                    <p class="text-xs text-red-600/80 mt-1">Cần can thiệp &amp; hỗ trợ sớm</p>
+                </div>
+
+                <div class="bg-paper-light border border-amber-200 bg-amber-50/40 rounded-2xl p-4 sm:p-5 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase text-amber-800">
+                        <span>Cần quan tâm</span>
+                        <i class="fa-solid fa-circle-exclamation text-amber-600 text-base"></i>
+                    </div>
+                    <p id="admin-stat-medium" class="font-serif font-bold text-3xl text-amber-800 mt-2">0</p>
+                    <p class="text-xs text-amber-700/80 mt-1">Áp lực, lo âu hoặc băn khoăn</p>
+                </div>
+
+                <div class="bg-paper-light border border-emerald-200 bg-emerald-50/40 rounded-2xl p-4 sm:p-5 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase text-emerald-800">
+                        <span>An toàn / Tích cực</span>
+                        <i class="fa-solid fa-seedling text-emerald-600 text-base"></i>
+                    </div>
+                    <p id="admin-stat-safe" class="font-serif font-bold text-3xl text-emerald-800 mt-2">0</p>
+                    <p class="text-xs text-emerald-700/80 mt-1">Trạng thái ổn định, tích cực</p>
+                </div>
+            </div>
+
+            <!-- Bảng kết quả Phân tích & Đưa ra cảnh báo -->
+            <div id="alert-analysis-panel" class="bg-paper-light border border-paper-border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-accent-terracotta/15 text-accent-terracotta flex items-center justify-center">
+                            <i class="fa-solid fa-bell-concierge"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-ink-brown">Báo cáo Phân tích &amp; Cảnh báo</h3>
+                            <p id="alert-analysis-meta" class="text-xs text-ink-muted">
+                                Nhấn "Phân tích &amp; Đưa ra cảnh báo" để quét toàn bộ lời tâm sự và xuất cảnh báo chi tiết.
+                            </p>
+                        </div>
+                    </div>
+                    <span id="alert-overall-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-paper-warm text-ink-brown border border-paper-border">
+                        Chờ phân tích
+                    </span>
+                </div>
+
+                <div id="alert-analysis-content" class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="lg:col-span-3 py-6 text-center text-ink-muted font-serif italic">
+                        Nhấn nút <strong>"Phân tích &amp; Đưa ra cảnh báo"</strong> ở phía trên để hệ thống phân tích mức độ cảnh báo, từ khóa tâm lý, phân bố vị trí gửi và liệt kê các lưu bút cần chú ý.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách toàn bộ sổ lưu bút đã gửi kèm vị trí gửi -->
+            <div class="bg-paper-light border border-paper-border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-paper-border pb-4">
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-ink-brown flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-accent-sage"></i>
+                            <span>Sổ lưu bút đã gửi (<span id="admin-list-count">0</span>)</span>
+                        </h3>
+                        <p class="text-xs text-ink-muted">Kho lưu bút tập trung: vị trí địa lý, tọa độ gửi, nội dung tâm sự, thư hồi đáp &amp; cảnh báo</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="admin-search-input" oninput="renderAdminEntries()" placeholder="Tìm bút danh, nội dung, vị trí..."
+                            class="px-3.5 py-2 rounded-xl bg-paper-warm border border-paper-border text-xs font-medium text-ink-dark focus:outline-none w-52">
+
+                        <select id="admin-filter-location" onchange="renderAdminEntries()"
+                            class="px-3 py-2 rounded-xl bg-paper-warm border border-paper-border text-xs font-semibold text-ink-brown focus:outline-none">
+                            <option value="ALL">Tất cả vị trí gửi</option>
+                        </select>
+
+                        <select id="admin-filter-alert" onchange="renderAdminEntries()"
+                            class="px-3 py-2 rounded-xl bg-paper-warm border border-paper-border text-xs font-semibold text-ink-brown focus:outline-none">
+                            <option value="ALL">Tất cả mức cảnh báo</option>
+                            <option value="HIGH">🚨 Cảnh báo cao</option>
+                            <option value="MEDIUM">⚠️ Cần quan tâm</option>
+                            <option value="SAFE">🌿 An toàn / Tích cực</option>
+                        </select>
+
+                        <select id="admin-filter-mood" onchange="renderAdminEntries()"
+                            class="px-3 py-2 rounded-xl bg-paper-warm border border-paper-border text-xs font-semibold text-ink-brown focus:outline-none">
+                            <option value="ALL">Tất cả tâm trạng</option>
+                            <option value="Muốn được lắng nghe">💌 Muốn được lắng nghe</option>
+                            <option value="Áp lực học tập">📚 Áp lực học tập</option>
+                            <option value="Buồn bã">🌧️ Buồn bã</option>
+                            <option value="Lo lắng">🍂 Lo lắng</option>
+                            <option value="Chuyện bạn bè">🤝 Chuyện bạn bè</option>
+                            <option value="Vui vẻ">☀️ Vui vẻ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="admin-entries-container" class="space-y-4">
+                    <!-- Danh sách sổ lưu bút cho Admin render bằng JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer nhẹ nhàng -->
+    <footer class="w-full border-t border-paper-border/70 bg-paper-light/75 py-4 px-4 mt-8 text-center text-xs text-ink-muted">
+        <p>
+            <strong>Nhật ký tâm hồn</strong> • Không gian sẻ chia ấm áp dành cho lứa tuổi học trò 🌱
+        </p>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // 1. KHỞI TẠO HẰNG SỐ, MẬT KHẨU ẨN & DỮ LIỆU LƯU TRỮ LOCALSTORAGE
+        // =====================================================================
+        const SENT_DIARIES_KEY = 'nhat_ky_tam_hon_sent_entries_v2';
+        const ADMIN_PASS_KEY = 'nhat_ky_tam_hon_admin_pass_v2';
+
+        // Tài khoản mặc định: admin | Mật khẩu mặc định ẩn: 123123
+        const DEFAULT_ADMIN_USER = 'admin';
+        const DEFAULT_ADMIN_PASS = '123123';
+
+        // Vị trí dự phòng thông minh khu vực Phú Vinh / Phú Vang, Huế
+        const FALLBACK_LOCATION = {
+            placeName: 'Phú Vinh, Phú Vang, Huế',
+            lat: 16.4534,
+            lng: 107.6389,
+            source: 'Khu vực mặc định (Phú Vinh, Huế)'
+        };
+
+        let activeLocation = { ...FALLBACK_LOCATION };
+        let selectedMood = 'Muốn được lắng nghe';
+        let selectedEmoji = '💌';
+        let currentEntry = null;
+        let typewriterTimer = null;
+        let isAdminLoggedIn = false;
+
+        // Dữ liệu mẫu khởi tạo khi kho lưu bút đang trống để kiểm thử cảnh báo & vị trí ngay
+        const SEED_ENTRIES = [
+            {
+                id: 'seed_1',
+                name: 'Một người bạn ẩn danh',
+                mood: 'Áp lực học tập',
+                emoji: '📚',
+                confession: 'Mấy hôm nay mình mất ngủ liên tục vì thi thử điểm thấp, đầu óc lúc nào cũng căng thẳng mệt mỏi và cảm thấy bế tắc, không muốn nói chuyện với ai.',
+                reply: 'Mình rất tiếc khi nghe bạn đang trải qua những ngày mệt mỏi và căng thẳng đến vậy. Khi áp lực dồn nén quá lâu, việc mất ngủ và thấy bế tắc là điều cơ thể đang báo hiệu bạn cần được nghỉ ngơi và sẻ chia.\n\nBạn không cần phải gánh mọi thứ một mình. Hãy thử thở chậm vài nhịp, gác sách vở xuống một lát và tìm một người đáng tin cậy — như thầy cô, cha mẹ hoặc chuyên viên tư vấn — để kể ra nỗi lòng này nhé. Từng bước nhỏ cũng là tiến bộ.',
+                dateStr: 'Thứ Sáu, ngày 04 tháng 12 năm 2026',
+                timestamp: new Date(Date.now() - 3600 * 1000 * 5).toISOString(),
+                location: {
+                    placeName: 'Phú Vinh, Phú Vang, Huế',
+                    lat: 16.4534,
+                    lng: 107.6389,
+                    source: 'GPS / Khu vực Phú Vinh, Huế'
+                },
+                isSaved: true
+            },
+            {
+                id: 'seed_2',
+                name: 'Lan Chi',
+                mood: 'Chuyện bạn bè',
+                emoji: '🤝',
+                confession: 'Hôm nay nhóm bạn thân hiểu lầm mình vì một tin nhắn trêu đùa. Mình hơi buồn và lo lắng tình bạn bị rạn nứt.',
+                reply: 'Hiểu lầm trong lời nhắn là chuyện rất dễ gặp vì chữ viết đôi khi không truyền tải hết giọng điệu vui vẻ của mình. Cảm giác lo lắng lúc này của bạn thật dễ hiểu.\n\nBạn có thể nhắn tin hoặc gặp trực tiếp nói rõ suy nghĩ thật của mình một cách chân thành, nhẹ nhàng. Khi hai bên cùng lắng nghe, những đám mây hiểu lầm sẽ sớm tan thôi.',
+                dateStr: 'Thứ Năm, ngày 03 tháng 12 năm 2026',
+                timestamp: new Date(Date.now() - 3600 * 1000 * 24).toISOString(),
+                location: {
+                    placeName: 'Phú Đa, Phú Vang, Huế',
+                    lat: 16.4182,
+                    lng: 107.6845,
+                    source: 'Khu vực Phú Vang, Huế'
+                },
+                isSaved: false
+            },
+            {
+                id: 'seed_3',
+                name: 'Minh Khôi',
+                mood: 'Vui vẻ',
+                emoji: '☀️',
+                confession: 'Hôm nay đội văn nghệ lớp mình tập dượt rất ăn ý và được thầy chủ nhiệm khen. Mình thấy phấn khởi và tự tin hơn nhiều!',
+                reply: 'Chúc mừng bạn và tập thể lớp đã có một buổi tập thật rộn ràng và đáng nhớ! Niềm vui từ sự cố gắng và tinh thần đồng đội luôn mang lại nguồn năng lượng tuyệt vời.\n\nHãy giữ vững sự tự tin và niềm hào hứng này nhé, vì chính sự gắn kết ấy sẽ giúp các bạn tỏa sáng hơn nữa!',
+                dateStr: 'Thứ Tư, ngày 02 tháng 12 năm 2026',
+                timestamp: new Date(Date.now() - 3600 * 1000 * 48).toISOString(),
+                location: {
+                    placeName: 'TP. Huế, Thừa Thiên Huế',
+                    lat: 16.4637,
+                    lng: 107.5909,
+                    source: 'Định vị khu vực Huế'
+                },
+                isSaved: true
+            }
+        ];
+
+        const promptSuggestions = [
+            "Hôm nay mình vừa nhận bài kiểm tra và điểm không cao như kỳ vọng. Mình sợ bố mẹ buồn và thấy hơi tự ti về bản thân...",
+            "Dạo này nhóm bạn thân ở lớp có chút hiểu lầm nhỏ, mình muốn làm hòa nhưng lại ngại mở lời trước...",
+            "Sắp tới kỳ thi cuối kỳ rồi, bài vở nhiều quá khiến mình thấy hơi ngợp và lo lắng không biết bắt đầu từ đâu...",
+            "Hôm nay ở trường có một chuyện làm mình rất vui! Mình muốn kể lại để lưu giữ kỷ niệm đẹp này...",
+            "Dạo này mình thấy mệt mỏi, mất ngủ và áp lực quá, không biết nên tâm sự cùng ai..."
+        ];
+
+        // =====================================================================
+        // 2. KHỞI TẠO KHI TẢI TRANG & QUẢN LÝ DỮ LIỆU
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            ensureSeedDataIfEmpty();
+            updateCurrentDateDisplay();
+            setupMoodButtons();
+            setupCharCounter();
+            detectLocation(false);
+            navigateToPage('diary');
+        });
+
+        function ensureSeedDataIfEmpty() {
+            const existing = getSentEntries();
+            if (!existing || existing.length === 0) {
+                setSentEntries(SEED_ENTRIES);
+            }
+        }
+
+        function getSentEntries() {
+            try {
+                const raw = localStorage.getItem(SENT_DIARIES_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setSentEntries(list) {
+            try {
+                localStorage.setItem(SENT_DIARIES_KEY, JSON.stringify(list));
+            } catch (e) {
+                showToast('Không thể lưu dữ liệu vào trình duyệt.', 'warning');
+            }
+        }
+
+        function getSavedKeepsakes() {
+            try {
+                const raw = localStorage.getItem(SAVED_KEEPSAKES_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setSavedKeepsakes(list) {
+            try {
+                localStorage.setItem(SAVED_KEEPSAKES_KEY, JSON.stringify(list));
+                updateKeepsakeBadge();
+            } catch (e) {
+                showToast('Không thể cập nhật Sổ lưu bút.', 'warning');
+            }
+        }
+
+        function getAdminPassword() {
+            try {
+                return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PASS;
+            } catch (e) {
+                return DEFAULT_ADMIN_PASS;
+            }
+        }
+
+        function formatVietnameseDate(dateObj = new Date()) {
+            const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+            const dayName = days[dateObj.getDay()];
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const year = dateObj.getFullYear();
+            return `${dayName}, ngày ${day} tháng ${month} năm ${year}`;
+        }
+
+        function formatShortDateTime(isoString) {
+            try {
+                const d = new Date(isoString);
+                const time = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                const date = d.toLocaleDateString('vi-VN');
+                return `${time} • ${date}`;
+            } catch (e) {
+                return isoString || '';
+            }
+        }
+
+        function updateCurrentDateDisplay() {
+            const nowStr = formatVietnameseDate(new Date());
+            document.getElementById('current-date-display').textContent = nowStr;
+            document.getElementById('letter-date').textContent = nowStr;
+        }
+
+        // =====================================================================
+        // 3. ĐỊNH VỊ VỊ TRÍ GỬI LỜI NHẮN (GEOLOCATION + DỰ PHÒNG THÔNG MINH)
+        // =====================================================================
+        function detectLocation(showFeedback = false) {
+            updateLocationUI(activeLocation);
+
+            if (!navigator.geolocation) {
+                activeLocation = { ...FALLBACK_LOCATION, source: 'Dự phòng khu vực (Trình duyệt không hỗ trợ GPS)' };
+                updateLocationUI(activeLocation);
+                if (showFeedback) showToast(`Đang dùng vị trí khu vực: ${activeLocation.placeName}`, 'info');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const lat = Number(position.coords.latitude.toFixed(4));
+                    const lng = Number(position.coords.longitude.toFixed(4));
+                    let placeName = `Tọa độ (${lat}, ${lng})`;
+
+                    // Thử dịch ngược tọa độ sang tên địa danh qua OpenStreetMap Nominatim (có timeout an toàn)
+                    try {
+                        const controller = new AbortController();
+                        const timer = setTimeout(() => controller.abort(), 3500);
+                        const res = await fetch(
+                            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=vi`,
+                            { signal: controller.signal }
+                        );
+                        clearTimeout(timer);
+                        if (res.ok) {
+                            const data = await res.json();
+                            const addr = data.address || {};
+                            const parts = [
+                                addr.suburb || addr.village || addr.hamlet || addr.quarter,
+                                addr.city_district || addr.district || addr.county,
+                                addr.city || addr.state || addr.province
+                            ].filter(Boolean);
+                            if (parts.length > 0) {
+                                placeName = parts.slice(0, 3).join(', ');
+                            }
+                        }
+                    } catch (geoErr) {
+                        // Giữ tên tọa độ nếu reverse geocoding không phản hồi
+                    }
+
+                    activeLocation = {
+                        placeName,
+                        lat,
+                        lng,
+                        source: 'Geolocation GPS'
+                    };
+                    updateLocationUI(activeLocation);
+                    if (showFeedback) {
+                        showToast(`Đã cập nhật vị trí: ${placeName}`, 'success');
+                    }
+                },
+                () => {
+                    activeLocation = {
+                        ...FALLBACK_LOCATION,
+                        source: 'Dự phòng khu vực Phú Vinh, Huế'
+                    };
+                    updateLocationUI(activeLocation);
+                    if (showFeedback) {
+                        showToast(`Sử dụng vị trí khu vực: ${activeLocation.placeName}`, 'info');
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+            );
+        }
+
+        function updateLocationUI(loc) {
+            const label = `${loc.placeName} (${loc.lat}, ${loc.lng})`;
+            document.getElementById('header-location-label').textContent = loc.placeName;
+            document.getElementById('letter-location-text').textContent = loc.placeName;
+            document.getElementById('letter-coords-text').textContent = `Vị trí: ${label}`;
+        }
+
+        // =====================================================================
+        // 4. ĐIỀU HƯỚNG 2 TRANG & ĐĂNG NHẬP GÓC QUẢN TRỊ
+        // =====================================================================
+        function navigateToPage(page) {
+            const diaryPage = document.getElementById('page-diary');
+            const adminPage = document.getElementById('page-admin');
+            const btnDiary = document.getElementById('nav-btn-diary');
+            const btnAdmin = document.getElementById('nav-btn-admin');
+
+            if (page === 'admin') {
+                diaryPage.classList.add('hidden');
+                adminPage.classList.remove('hidden');
+
+                btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-accent-terracotta text-white border border-accent-terracotta active:scale-95';
+                btnDiary.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border active:scale-95';
+
+                syncAdminScreenVisibility();
+                if (isAdminLoggedIn) {
+                    renderAdminDashboard();
+                }
+            } else {
+                adminPage.classList.add('hidden');
+                diaryPage.classList.remove('hidden');
+
+                btnDiary.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-accent-terracotta text-white border border-accent-terracotta active:scale-95';
+                btnAdmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm bg-paper-warm hover:bg-paper-aged text-ink-brown border border-paper-border active:scale-95';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function syncAdminScreenVisibility() {
+            const loginScreen = document.getElementById('admin-login-screen');
+            const dashScreen = document.getElementById('admin-dashboard-screen');
+            if (isAdminLoggedIn) {
+                loginScreen.classList.add('hidden');
+                dashScreen.classList.remove('hidden');
+            } else {
+                dashScreen.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                document.getElementById('admin-password').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const inputUser = document.getElementById('admin-username').value.trim();
+            const inputPass = document.getElementById('admin-password').value;
+            const storedPass = getAdminPassword();
+
+            if (inputUser === DEFAULT_ADMIN_USER && inputPass === storedPass) {
+                isAdminLoggedIn = true;
+                syncAdminScreenVisibility();
+                renderAdminDashboard();
+                showToast('Đăng nhập Góc quản trị thành công!', 'success');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('change-password-box').classList.add('hidden');
+            syncAdminScreenVisibility();
+            showToast('Đã đăng xuất khỏi Góc quản trị.', 'info');
+        }
+
+        function toggleChangePasswordBox() {
+            const box = document.getElementById('change-password-box');
+            box.classList.toggle('hidden');
+        }
+
+        function saveNewAdminPassword() {
+            const oldPass = document.getElementById('old-admin-pass').value;
+            const newPass = document.getElementById('new-admin-pass').value;
+            const confirmPass = document.getElementById('confirm-admin-pass').value;
+            const currentStored = getAdminPassword();
+
+            if (oldPass !== currentStored) {
+                showToast('Mật khẩu hiện tại không chính xác.', 'warning');
+                return;
+            }
+            if (!newPass || newPass.length < 4) {
+                showToast('Mật khẩu mới cần ít nhất 4 ký tự.', 'warning');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('Xác nhận mật khẩu mới chưa khớp.', 'warning');
+                return;
+            }
+
+            localStorage.setItem(ADMIN_PASS_KEY, newPass);
+            document.getElementById('old-admin-pass').value = '';
+            document.getElementById('new-admin-pass').value = '';
+            document.getElementById('confirm-admin-pass').value = '';
+            document.getElementById('change-password-box').classList.add('hidden');
+            showToast('Đã cập nhật mật khẩu quản trị thành công!', 'success');
+        }
+
+        function resetAdminPasswordToDefault() {
+            localStorage.setItem(ADMIN_PASS_KEY, DEFAULT_ADMIN_PASS);
+            document.getElementById('old-admin-pass').value = '';
+            document.getElementById('new-admin-pass').value = '';
+            document.getElementById('confirm-admin-pass').value = '';
+            showToast('Đã khôi phục mật khẩu quản trị về mặc định.', 'info');
+        }
+
+        // =====================================================================
+        // 5. TƯƠNG TÁC TRANG NHẬT KÝ TÂM HỒN & PHẢN HỒI GEMINI / DỰ PHÒNG
+        // =====================================================================
+        function handleAnonymousToggle() {
+            const isAnon = document.getElementById('anonymous-mode').checked;
+            const nameInput = document.getElementById('student-name');
+            if (isAnon) {
+                nameInput.value = '';
+                nameInput.disabled = true;
+                nameInput.classList.add('bg-paper-aged/60');
+                nameInput.classList.remove('bg-paper-warm/70');
+            } else {
+                nameInput.disabled = false;
+                nameInput.classList.remove('bg-paper-aged/60');
+                nameInput.classList.add('bg-paper-warm/70');
+                nameInput.focus();
+            }
+        }
+
+        function setupMoodButtons() {
+            const buttons = document.querySelectorAll('.mood-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('active', 'bg-accent-terracotta', 'text-white', 'border-accent-terracotta', 'shadow-sm');
+                        b.classList.add('bg-paper-warm', 'hover:bg-paper-aged', 'text-ink-brown', 'border-paper-border');
+                    });
+                    btn.classList.remove('bg-paper-warm', 'hover:bg-paper-aged', 'text-ink-brown', 'border-paper-border');
+                    btn.classList.add('active', 'bg-accent-terracotta', 'text-white', 'border-accent-terracotta', 'shadow-sm');
+
+                    selectedMood = btn.getAttribute('data-mood');
+                    selectedEmoji = btn.getAttribute('data-emoji');
+                });
+            });
+        }
+
+        function setupCharCounter() {
+            const input = document.getElementById('confession-input');
+            const counter = document.getElementById('char-counter');
+            input.addEventListener('input', () => {
+                counter.textContent = `${input.value.length} ký tự`;
+            });
+        }
+
+        function fillPromptSuggestion() {
+            const input = document.getElementById('confession-input');
+            const randomPrompt = promptSuggestions[Math.floor(Math.random() * promptSuggestions.length)];
+            input.value = randomPrompt;
+            document.getElementById('char-counter').textContent = `${input.value.length} ký tự`;
+            input.focus();
+        }
+
+        function buildEmpatheticFallbackReply(studentName, mood, confessionText) {
+            const lower = confessionText.toLowerCase();
+            const isHighStress = ['mất ngủ', 'bế tắc', 'tuyệt vọng', 'tự hại', 'cô đơn tột cùng', 'không muốn sống'].some(k => lower.includes(k));
+
+            if (isHighStress) {
+                return `Mình thật sự trân trọng khi bạn đã viết ra những dòng này giữa lúc lòng đang nặng trĩu và mệt mỏi như vậy. Khi cảm xúc dồn nén quá sức, cảm giác bế tắc hay mất ngủ là điều rất dễ xảy ra, nhưng bạn không hề đơn độc.\n\nHãy thử hít thở chậm lại, uống một ngụm nước ấm và cho phép mình nghỉ ngơi một chút. Rất mong bạn sẽ chia sẻ ngay với cha mẹ, thầy cô đáng tin cậy hoặc người thân bên cạnh để được hỗ trợ kịp thời nhé.`;
+            }
+
+            if (mood === 'Vui vẻ') {
+                return `Thật vui khi đọc những dòng tràn đầy năng lượng tích cực từ ${studentName}! Những khoảnh khắc đáng yêu như thế chính là món quà dịu dàng giúp ngày mới thêm rạng rỡ.\n\nHãy lưu giữ cảm xúc ấm áp này thật lâu nhé. Khi tâm trạng đang tốt, bạn cũng dễ dàng lan tỏa sự dịu dàng ấy tới những người xung quanh hơn.`;
+            }
+
+            return `Cảm ơn ${studentName} đã tin tưởng gửi gắm tâm tư trong trạng thái "${mood}" hôm nay. Mọi cảm xúc của bạn đều xứng đáng được lắng nghe và thấu hiểu mà không bị phán xét.\n\nĐôi khi chúng ta không cần phải giải quyết tất cả mọi chuyện ngay lập tức. Hãy thử chia nhỏ từng việc, dành ít phút nghỉ ngơi cho bản thân và trò chuyện cùng người bạn tin cậy khi cảm thấy sẵn sàng nhé.`;
+        }
+
+        async function callGeminiLetterReply(studentName, mood, confessionText) {
+            const apiKey = ""; // Tự động tiêm trong môi trường chạy nếu có
+            if (!apiKey) {
+                return buildEmpatheticFallbackReply(studentName, mood, confessionText);
+            }
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const systemPrompt = `Bạn là người bạn đồng hành tâm lý học đường ấm áp, dịu dàng và thấu hiểu dành cho học sinh Việt Nam.
+Hãy viết phần thân lá thư hồi đáp (khoảng 130-220 từ, chia 2-3 đoạn ngắn gọn, xưng "mình" và gọi học sinh là "bạn" hoặc tên em ấy).
+Không viết lại lời chào đầu thư và không viết lại chữ ký cuối thư.`;
+
+            const userPrompt = `Bút danh: ${studentName}
+Tâm trạng: ${mood}
+Lời tâm sự: "${confessionText}"`;
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userPrompt }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { temperature: 0.75 }
+                    })
+                });
+                if (!res.ok) throw new Error('API response error');
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                return text ? text.trim() : buildEmpatheticFallbackReply(studentName, mood, confessionText);
+            } catch (err) {
+                return buildEmpatheticFallbackReply(studentName, mood, confessionText);
+            }
+        }
+
+        async function handleSendConfession() {
+            const isAnon = document.getElementById('anonymous-mode').checked;
+            const rawName = document.getElementById('student-name').value.trim();
+            const studentName = (!isAnon && rawName) ? rawName : 'Một người bạn ẩn danh';
+            const confessionText = document.getElementById('confession-input').value.trim();
+
+            if (!confessionText) {
+                showToast('Em hãy viết đôi dòng tâm sự trước khi gửi nhé!', 'warning');
+                document.getElementById('confession-input').focus();
+                return;
+            }
+
+            if (typewriterTimer) {
+                clearInterval(typewriterTimer);
+                typewriterTimer = null;
+            }
+
+            const sendBtn = document.getElementById('btn-send-confession');
+            const sendBtnText = document.getElementById('btn-send-text');
+            sendBtn.disabled = true;
+            sendBtnText.textContent = 'Đang gửi lưu bút...';
+
+            document.getElementById('letter-empty-state').classList.add('hidden');
+            document.getElementById('student-quote-box').classList.add('hidden');
+            document.getElementById('letter-body').classList.add('hidden');
+            document.getElementById('letter-footer').classList.add('hidden');
+            document.getElementById('letter-actions-bar').classList.add('hidden');
+            document.getElementById('letter-loading-state').classList.remove('hidden');
+
+            const now = new Date();
+            const dateStr = formatVietnameseDate(now);
+            const snapshotLocation = { ...activeLocation };
+
+            document.getElementById('letter-date').textContent = dateStr;
+            document.getElementById('letter-mood-tag').innerHTML = `<span>${selectedEmoji}</span> <span>${selectedMood}</span>`;
+            document.getElementById('letter-location-text').textContent = snapshotLocation.placeName;
+            document.getElementById('letter-coords-text').textContent = `Vị trí: ${snapshotLocation.placeName} (${snapshotLocation.lat}, ${snapshotLocation.lng})`;
+            document.getElementById('letter-greeting').textContent = `Gửi ${studentName} thân mến,`;
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('letter-printable-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            try {
+                const replyText = await callGeminiLetterReply(studentName, selectedMood, confessionText);
+
+                const newEntry = {
+                    id: 'diary_' + Date.now(),
+                    name: studentName,
+                    mood: selectedMood,
+                    emoji: selectedEmoji,
+                    confession: confessionText,
+                    reply: replyText,
+                    dateStr: dateStr,
+                    timestamp: now.toISOString(),
+                    location: snapshotLocation
+                };
+
+                // Tự động lưu bản ghi vào kho Sổ lưu bút chung trong localStorage
+                const allSent = getSentEntries();
+                allSent.unshift(newEntry);
+                setSentEntries(allSent);
+
+                currentEntry = newEntry;
+
+                document.getElementById('student-quote-text').textContent = confessionText;
+                document.getElementById('student-quote-box').classList.remove('hidden');
+
+                document.getElementById('letter-loading-state').classList.add('hidden');
+                const letterBodyEl = document.getElementById('letter-body');
+                letterBodyEl.textContent = '';
+                letterBodyEl.classList.remove('hidden');
+
+                revealLetterSmoothly(replyText, letterBodyEl, () => {
+                    document.getElementById('letter-footer').classList.remove('hidden');
+                    document.getElementById('letter-actions-bar').classList.remove('hidden');
+                });
+
+                if (isAdminLoggedIn) {
+                    renderAdminDashboard();
+                }
+
+                showToast('Đã gửi lưu bút & lưu vào Góc quản trị!', 'success');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtnText.textContent = 'Gửi lời tâm sự';
+            }
+        }
+
+        function revealLetterSmoothly(fullText, element, onComplete) {
+            const words = fullText.split(' ');
+            let index = 0;
+            element.textContent = '';
+
+            typewriterTimer = setInterval(() => {
+                if (index < words.length) {
+                    element.textContent += (index === 0 ? '' : ' ') + words[index];
+                    index++;
+                } else {
+                    clearInterval(typewriterTimer);
+                    typewriterTimer = null;
+                    if (onComplete) onComplete();
+                }
+            }, 22);
+        }
+
+        // =====================================================================
+        // 6. MỞ ĐỌC LẠI LƯU BÚT TỪ GÓC QUẢN TRỊ TRÊN TRANG GIẤY
+        // =====================================================================
+        function openEntryOnDiaryPage(id) {
+            const found = getSentEntries().find(item => item.id === id);
+            if (!found) {
+                showToast('Không tìm thấy bản ghi lưu bút này.', 'warning');
+                return;
+            }
+
+            if (typewriterTimer) {
+                clearInterval(typewriterTimer);
+                typewriterTimer = null;
+            }
+
+            navigateToPage('diary');
+            currentEntry = found;
+
+            document.getElementById('confession-input').value = found.confession;
+            document.getElementById('char-counter').textContent = `${found.confession.length} ký tự`;
+
+            const loc = found.location || FALLBACK_LOCATION;
+            document.getElementById('letter-mood-tag').innerHTML = `<span>${found.emoji || '💌'}</span> <span>${escapeHtml(found.mood)}</span>`;
+            document.getElementById('letter-location-text').textContent = loc.placeName;
+            document.getElementById('letter-coords-text').textContent = `Vị trí: ${loc.placeName} (${loc.lat}, ${loc.lng})`;
+            document.getElementById('letter-date').textContent = found.dateStr;
+            document.getElementById('letter-greeting').textContent = `Gửi ${found.name} thân mến,`;
+
+            document.getElementById('student-quote-text').textContent = found.confession;
+            document.getElementById('student-quote-box').classList.remove('hidden');
+
+            document.getElementById('letter-empty-state').classList.add('hidden');
+            document.getElementById('letter-loading-state').classList.add('hidden');
+
+            const letterBodyEl = document.getElementById('letter-body');
+            letterBodyEl.textContent = found.reply;
+            letterBodyEl.classList.remove('hidden');
+
+            document.getElementById('letter-footer').classList.remove('hidden');
+            document.getElementById('letter-actions-bar').classList.remove('hidden');
+            showToast('Đã mở lại lưu bút trên trang thư.', 'info');
+        }
+
+        function resetEditor() {
+            if (typewriterTimer) {
+                clearInterval(typewriterTimer);
+                typewriterTimer = null;
+            }
+            navigateToPage('diary');
+            currentEntry = null;
+            document.getElementById('confession-input').value = '';
+            document.getElementById('char-counter').textContent = '0 ký tự';
+
+            updateCurrentDateDisplay();
+            updateLocationUI(activeLocation);
+            document.getElementById('letter-mood-tag').innerHTML = `<span>💌</span> <span>Góc lắng nghe</span>`;
+            document.getElementById('letter-greeting').textContent = `Gửi người bạn nhỏ thân mến,`;
+
+            document.getElementById('student-quote-box').classList.add('hidden');
+            document.getElementById('letter-body').classList.add('hidden');
+            document.getElementById('letter-footer').classList.add('hidden');
+            document.getElementById('letter-actions-bar').classList.add('hidden');
+            document.getElementById('letter-loading-state').classList.add('hidden');
+            document.getElementById('letter-empty-state').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // 7. PHÂN TÍCH & ĐƯA RA CẢNH BÁO TẠI GÓC QUẢN TRỊ
+        // =====================================================================
+        const HIGH_RISK_KEYWORDS = [
+            'bế tắc', 'tuyệt vọng', 'mất ngủ', 'tự hại', 'làm hại bản thân',
+            'không muốn sống', 'chán sống', 'sụp đổ', 'cô độc', 'bạo lực', 'bắt nạt'
+        ];
+
+        const MEDIUM_RISK_KEYWORDS = [
+            'áp lực', 'lo lắng', 'buồn', 'mệt mỏi', 'căng thẳng', 'sợ hãi',
+            'tự ti', 'hiểu lầm', 'điểm thấp', 'thi cử', 'rạn nứt', 'khó nói'
+        ];
+
+        function classifyEntryAlert(entry) {
+            const text = `${entry.mood || ''} ${entry.confession || ''}`.toLowerCase();
+            const matchedHigh = HIGH_RISK_KEYWORDS.filter(kw => text.includes(kw));
+            const matchedMedium = MEDIUM_RISK_KEYWORDS.filter(kw => text.includes(kw));
+
+            if (matchedHigh.length > 0 || (entry.mood === 'Áp lực học tập' && matchedMedium.length >= 2)) {
+                return {
+                    level: 'HIGH',
+                    label: 'Cảnh báo cao',
+                    badgeClass: 'bg-red-100 text-red-800 border-red-300',
+                    cardBorder: 'border-red-300 bg-red-50/35',
+                    keywords: matchedHigh.length > 0 ? matchedHigh : matchedMedium,
+                    recommendation: 'Cần liên hệ, trò chuyện và hỗ trợ tâm lý sớm; ưu tiên theo dõi sát sao.'
+                };
+            }
+
+            if (
+                matchedMedium.length > 0 ||
+                entry.mood === 'Buồn bã' ||
+                entry.mood === 'Lo lắng' ||
+                entry.mood === 'Áp lực học tập' ||
+                entry.mood === 'Chuyện bạn bè'
+            ) {
+                return {
+                    level: 'MEDIUM',
+                    label: 'Cần quan tâm',
+                    badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                    cardBorder: 'border-amber-300/80 bg-amber-50/25',
+                    keywords: matchedMedium,
+                    recommendation: 'Gửi lời động viên kịp thời, theo dõi diễn biến cảm xúc trong các ngày tới.'
+                };
+            }
+
+            return {
+                level: 'SAFE',
+                label: 'An toàn / Tích cực',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                cardBorder: 'border-paper-border bg-paper-warm/45',
+                keywords: [],
+                recommendation: 'Tâm trạng ổn định hoặc tích cực; duy trì không gian sẻ chia lành mạnh.'
+            };
+        }
+
+        function renderAdminDashboard() {
+            const sentList = getSentEntries();
+            const evaluated = sentList.map(item => ({ ...item, alert: classifyEntryAlert(item) }));
+
+            const highCount = evaluated.filter(i => i.alert.level === 'HIGH').length;
+            const mediumCount = evaluated.filter(i => i.alert.level === 'MEDIUM').length;
+            const safeCount = evaluated.filter(i => i.alert.level === 'SAFE').length;
+
+            document.getElementById('admin-stat-total').textContent = sentList.length;
+            document.getElementById('admin-stat-high').textContent = highCount;
+            document.getElementById('admin-stat-medium').textContent = mediumCount;
+            document.getElementById('admin-stat-safe').textContent = safeCount;
+
+            syncAdminLocationFilterOptions(evaluated);
+            renderAdminEntries();
+        }
+
+        function syncAdminLocationFilterOptions(entries) {
+            const selectEl = document.getElementById('admin-filter-location');
+            if (!selectEl) return;
+            const prevValue = selectEl.value;
+            const uniquePlaces = [...new Set(entries.map(item => item.location?.placeName || FALLBACK_LOCATION.placeName))];
+
+            selectEl.innerHTML = `<option value="ALL">Tất cả vị trí gửi</option>` +
+                uniquePlaces.map(place => `<option value="${escapeHtml(place)}">${escapeHtml(place)}</option>`).join('');
+
+            if (uniquePlaces.includes(prevValue)) {
+                selectEl.value = prevValue;
+            }
+        }
+        function renderAdminEntries() {
+            const container = document.getElementById('admin-entries-container');
+            const searchQuery = document.getElementById('admin-search-input').value.toLowerCase().trim();
+            const locationFilter = document.getElementById('admin-filter-location').value;
+            const alertFilter = document.getElementById('admin-filter-alert').value;
+            const moodFilter = document.getElementById('admin-filter-mood').value;
+
+            const sentList = getSentEntries().map(item => ({
+                ...item,
+                alert: classifyEntryAlert(item),
+                location: item.location || { ...FALLBACK_LOCATION }
+            }));
+
+            const filtered = sentList.filter(item => {
+                if (locationFilter !== 'ALL' && item.location.placeName !== locationFilter) return false;
+                if (alertFilter !== 'ALL' && item.alert.level !== alertFilter) return false;
+                if (moodFilter !== 'ALL' && item.mood !== moodFilter) return false;
+                if (searchQuery) {
+                    const haystack = `${item.name} ${item.confession} ${item.reply} ${item.location.placeName}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('admin-list-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-paper-warm border border-paper-border p-8 text-center text-sm text-ink-muted">
+                        Không có lưu bút nào khớp với bộ lọc hiện tại.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${item.location.lat},${item.location.lng}`)}`;
+                return `
+                    <article class="rounded-2xl border ${item.alert.cardBorder} p-4 sm:p-5 space-y-3 transition">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-serif font-bold text-base text-ink-brown">${escapeHtml(item.name)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-paper-light border border-paper-border text-ink-brown">
+                                        ${item.emoji || '💌'} ${escapeHtml(item.mood)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${item.alert.badgeClass}">
+                                        ${escapeHtml(item.alert.label)}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-ink-muted">
+                                    ${escapeHtml(item.dateStr)} • ${escapeHtml(formatShortDateTime(item.timestamp))}
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="openEntryOnDiaryPage('${item.id}')"
+                                    class="px-3 py-1.5 rounded-xl bg-accent-sage/15 hover:bg-accent-sage/25 text-accent-sage border border-accent-sage/30 text-xs font-bold transition flex items-center gap-1.5"
+                                    title="Mở đọc lưu bút này trên trang thư">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                    <span>Mở thư</span>
+                                </button>
+
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-xl bg-paper-light hover:bg-paper-aged text-ink-brown border border-paper-border text-xs font-semibold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-map-pin text-accent-terracotta"></i>
+                                    <span>${escapeHtml(item.location.placeName)}</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-ink-muted"></i>
+                                </a>
+
+                                <button type="button" onclick="deleteSentEntry('${item.id}')"
+                                    class="px-3 py-1.5 rounded-xl bg-paper-light hover:bg-red-50 text-ink-muted hover:text-red-700 border border-paper-border text-xs font-semibold transition"
+                                    title="Xóa lưu bút này">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-ink-muted flex flex-wrap items-center gap-3">
+                            <span><i class="fa-solid fa-crosshairs mr-1 text-accent-sage"></i>Tọa độ: <strong>${item.location.lat}, ${item.location.lng}</strong></span>
+                            <span>•</span>
+                            <span>Nguồn định vị: ${escapeHtml(item.location.source || 'Hệ thống')}</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-paper-light/90 border border-paper-border/80">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1">Lời tâm sự đã gửi:</p>
+                            <p class="font-hand text-lg text-ink-dark whitespace-pre-line leading-snug">${escapeHtml(item.confession)}</p>
+                        </div>
+
+                        <details class="rounded-xl bg-paper-warm/70 border border-paper-border/70 p-3">
+                            <summary class="text-xs font-bold text-accent-sage cursor-pointer select-none">
+                                Xem thư hồi đáp &amp; hướng dẫn hỗ trợ cảnh báo
+                            </summary>
+                            <div class="mt-2 space-y-2 text-xs text-ink-dark leading-relaxed">
+                                <p class="whitespace-pre-line">${escapeHtml(item.reply)}</p>
+                                <p class="pt-2 border-t border-paper-border/70 font-semibold text-ink-brown">
+                                    Khuyến nghị quản trị: ${escapeHtml(item.alert.recommendation)}
+                                </p>
+                            </div>
+                        </details>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let bgClass = 'bg-ink-brown text-paper-light border-ink-dark';
+            let iconHtml = '<i class="fa-solid fa-feather-pointed text-accent-gold"></i>';
+
+            if (type === 'success') {
+                bgClass = 'bg-accent-sage text-white border-accent-sageHover';
+                iconHtml = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (type === 'warning') {
+                bgClass = 'bg-accent-terracotta text-white border-accent-terracottaHover';
+                iconHtml = '<i class="fa-solid fa-circle-exclamation"></i>';
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-lg text-sm font-medium transition-all duration-300 ${bgClass}`;
+            toast.innerHTML = `${iconHtml}<span>${escapeHtml(message)}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
